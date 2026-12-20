@@ -5,7 +5,7 @@ import { CtaBand } from "@/components/site/cta-band";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Quaggy Studios builds Minecraft servers, Roblox systems and gaming graphics for creators and communities.",
+  description: "Quaggy Studios creates Minecraft servers and custom Minecraft skins for players and server owners.",
   alternates: { canonical: "/about" },
 };
 
@@ -32,18 +32,17 @@ export default function AboutPage() {
   return (
     <>
       <PageIntro title="About Quaggy Studios">
-        Quaggy Studios is a small development studio for game communities. We set up and configure Minecraft servers, script
-        systems in Roblox Studio and design the graphics that represent your server, game or channel.
+        Quaggy Studios is a small studio that works only on Minecraft. We create and configure Minecraft servers, and design
+        custom skins for players, teams and server staff.
       </PageIntro>
 
       <section className="py-16 sm:py-20">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-          <h2 className="text-3xl font-bold sm:text-[2.5rem]">Built for server owners and game creators</h2>
+          <h2 className="text-3xl font-bold sm:text-[2.5rem]">Built for Minecraft players and server owners</h2>
           <div className="space-y-5 text-lg text-muted">
             <p>
-              Most of the work we take on comes from people who already have something running: a Minecraft server that needs a
-              proper rank and permission setup, a Roblox game that needs a working shop, or a community that needs a logo and
-              banners that look like they belong together.
+              Most requests look like one of these: a brand-new server built from scratch, an existing server that needs a
+              proper rank and permission setup, or a player who wants a skin that looks exactly the way they imagined.
             </p>
             <p>
               The goal is always the same. Finish the job properly, explain what was done, and leave you with something that is

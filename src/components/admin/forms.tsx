@@ -239,7 +239,7 @@ export function PortfolioForm({ project }: { project?: PortfolioProject }) {
           )}
         </Field>
       </div>
-      <Field id="pf-tech" label="Technologies used" hint="Comma separated, e.g. Luau, ProfileService, Roact." error={err(state, "technologies")}>
+      <Field id="pf-tech" label="Technologies used" hint="Comma separated, e.g. Paper, LuckPerms, ExcellentCrates." error={err(state, "technologies")}>
         {(aria) => <Input {...aria} name="technologies" defaultValue={project?.technologies.join(", ") ?? ""} />}
       </Field>
       <Field

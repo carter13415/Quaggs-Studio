@@ -9,7 +9,7 @@ import { getServices } from "@/lib/data/public";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Minecraft server setup and LuckPerms configuration, Roblox Studio scripting and systems, and gaming graphics and branding.",
+    "Minecraft server creation, LuckPerms ranks, plugin configuration, crates and custom Minecraft skins.",
   alternates: { canonical: "/services" },
 };
 
@@ -18,8 +18,8 @@ export default async function ServicesPage() {
   return (
     <>
       <PageIntro title="Services">
-        Three areas of work, each with listed starting prices. Final pricing depends on project complexity and is confirmed in
-        a fixed quote before anything starts.
+        Two Minecraft services: building and configuring servers, and designing custom skins. Final pricing depends on project
+        complexity and is confirmed in a fixed quote before anything starts.
       </PageIntro>
 
       <nav aria-label="Service categories" className="border-b border-line">
@@ -66,7 +66,9 @@ export default async function ServicesPage() {
 
             <aside className="self-start rounded-block border border-line bg-panel/60 p-6 sm:p-8">
               <h3 className="text-lg font-semibold">Starting prices</h3>
-              <p className="mt-1 text-sm text-faint">Minimums for a typical job. Your quote may be higher for complex work.</p>
+              {service.prices.length > 0 ? (
+                <p className="mt-1 text-sm text-faint">Minimums for a typical job. Your quote may be higher for complex work.</p>
+              ) : null}
               <div className="mt-6">
                 <PriceList items={service.prices} />
               </div>

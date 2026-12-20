@@ -28,7 +28,7 @@ async function Overview() {
   const byStatus = Object.fromEntries(REQUEST_STATUSES.map((s) => [s, rows.filter((r) => r.status === s).length])) as Record<RequestStatus, number>;
   const since = daysAgo(30);
   const last30 = rows.filter((r) => Date.parse(r.created_at) >= since).length;
-  const byCategory = (["minecraft", "roblox", "graphics", "not_sure"] as const).map((c) => ({
+  const byCategory = (["servers", "skins", "not_sure"] as const).map((c) => ({
     label: c === "not_sure" ? "Not sure" : CATEGORY_LABELS[c],
     count: rows.filter((r) => r.category === c).length,
   }));

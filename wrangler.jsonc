@@ -19,12 +19,26 @@
 	],
 	"r2_buckets": [
 		{
-			// R2 incremental cache. Required here: the site uses "use cache", which the
-			// static-assets cache does not support. Create the bucket once before deploying:
+			// R2 incremental cache for pages and data. Create the bucket once before deploying:
 			//   npx wrangler r2 bucket create quaggs-studio-opennext-cache
 			// https://opennext.js.org/cloudflare/caching
 			"binding": "NEXT_INC_CACHE_R2_BUCKET",
 			"bucket_name": "quaggs-studio-opennext-cache"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			// Revalidation queue (open-next.config.ts "queue"). Needs WORKER_SELF_REFERENCE above.
+			{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" },
+			// Tag cache for on-demand revalidation (open-next.config.ts "tagCache").
+			{ "name": "NEXT_TAG_CACHE_DO_SHARDED", "class_name": "DOShardedTagCache" }
+		]
+	},
+	"migrations": [
+		{
+			// Creates the two Durable Object classes on first deploy. Do not edit or remove once deployed.
+			"tag": "v1",
+			"new_sqlite_classes": ["DOQueueHandler", "DOShardedTagCache"]
 		}
 	],
 	"images": {

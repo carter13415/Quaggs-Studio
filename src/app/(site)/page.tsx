@@ -51,10 +51,9 @@ export default async function HomePage() {
               </Link>
             }
           >
-            Three focused services for game communities: the servers people join, the games they play and the graphics that
-            bring them in.
+            Two Minecraft services: the servers your players join, and the skins they play as.
           </SectionHeading>
-          <div className="grid border-y border-line lg:grid-cols-3 lg:divide-x lg:divide-line">
+          <div className="grid border-y border-line lg:grid-cols-2 lg:divide-x lg:divide-line">
             {services.map((service) => {
               const from = lowestPrice(service.prices);
               return (
@@ -74,7 +73,7 @@ export default async function HomePage() {
                     ))}
                   </ul>
                   <Link href={`/services#${service.slug}`} className="mt-6 text-sm font-medium text-accent-ink hover:text-fg">
-                    {CATEGORY_LABELS[service.slug]} services in detail
+                    More about {CATEGORY_LABELS[service.slug].toLowerCase()}
                   </Link>
                 </article>
               );
@@ -142,7 +141,7 @@ export default async function HomePage() {
           >
             Final pricing depends on project complexity. These are the minimums for a typical, well-defined job.
           </SectionHeading>
-          <div className="grid gap-10 md:grid-cols-3">
+          <div className="grid gap-10 md:grid-cols-2">
             {services.map((service) => (
               <div key={service.slug}>
                 <h3 className="mb-4 flex items-center gap-2.5 text-lg font-semibold">

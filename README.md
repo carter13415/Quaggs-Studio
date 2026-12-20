@@ -1,8 +1,8 @@
 # Quaggy Studios
 
-Website for Quaggy Studios, a freelance gaming development studio offering Minecraft server development, Roblox Studio development and gaming graphics.
+Website for Quaggy Studios, a Minecraft-only freelance studio offering two services: **Minecraft server creation** (setup, LuckPerms ranks, plugins, kits and crates, optimization) and **Minecraft skin customization**.
 
-Built with Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4, Lucide icons and Supabase.
+Built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Lucide icons and Supabase, deployed to Cloudflare Workers with OpenNext.
 
 ## What's included
 
@@ -15,7 +15,7 @@ Built with Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4
 - Overview with statistics counted from stored requests, messages and projects
 - Project requests: list, filter by status, view details, change status (New, Reviewing, Accepted, In Progress, Completed, Declined), private notes, delete
 - Contact messages: read/unread, delete
-- Services and prices: edit descriptions, feature lists, turnaround text and every starting price
+- Services and prices: edit descriptions, feature lists, turnaround text and every starting price. Skin customization has no starting prices yet, so it shows "quoted per project" until you add some
 - Portfolio: add, edit and remove projects. Each project is labelled **Client project**, **Studio project** or **Concept / demo**, and projects without a real image are marked **Placeholder image**
 - FAQs: add, edit, reorder, hide, delete
 - Settings: business email and social links (Discord, YouTube, X, TikTok, Instagram). Only links you fill in appear on the site
@@ -50,6 +50,8 @@ npm start
 
 1. Create a project at https://supabase.com.
 2. In the dashboard open **SQL Editor**, paste the whole of `supabase/schema.sql` and click **Run**. This creates the tables, the access rules (row level security) and the starting prices and FAQs. Running it again is safe.
+
+   **Already ran the older schema (with Roblox and graphics)?** Run `supabase/migrations/002_minecraft_only.sql` once instead. It moves your Minecraft prices, requests and projects to the new "servers" category, removes the Roblox and graphics services, and keeps any prices or FAQs you edited. If a saved request or portfolio project still uses Roblox or graphics, it stops without changing anything and tells you how many.
 3. Open **Project Settings > API** (or the **Connect** button) and copy the **Project URL** and the **publishable key** (or the legacy **anon public** key) into `.env.local`:
 
    ```
@@ -106,6 +108,53 @@ src/lib/validation.ts        Form validation rules
 - Policies (revisions, delivery estimates, payments): `src/components/site/policies.tsx`.
 - About page text: `src/app/(site)/about/page.tsx`.
 
-## Deploying
+## Deploying to Cloudflare
 
-Any host that runs Next.js works (for example Vercel). Set the same three environment variables in the host's settings, with `NEXT_PUBLIC_SITE_URL` set to your real domain, for example `https://quaggystudios.com`.
+The site runs on Cloudflare Workers through [OpenNext](https://opennext.js.org/cloudflare). The Worker is named **`quaggs-studio`**. `wrangler.jsonc` sets both the Worker name and the `WORKER_SELF_REFERENCE` binding to it, and they must stay the same.
+
+### One-time setup
+
+1. Create the R2 bucket that stores cached pages (Command Prompt, in the project folder):
+
+   ```
+   npx wrangler login
+   npx wrangler r2 bucket create quaggs-studio-opennext-cache
+   ```
+
+2. In the Cloudflare dashboard, open the `quaggs-studio` Worker's settings and find the build configuration (Workers Builds, connected to this GitHub repo). Check:
+   - Build command: `npx opennextjs-cloudflare build`
+   - Deploy command: `npx opennextjs-cloudflare deploy`
+3. In the same build settings, add these as **build variables** (needed while building, not only at runtime):
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+   - `NEXT_PUBLIC_SITE_URL` (your real address, for example `https://quaggs-studio.<your-subdomain>.workers.dev`)
+
+   These values are built into the site, so they must exist when Cloudflare builds it. After changing them, start a new deployment.
+
+Every push to `main` then builds and deploys automatically.
+
+### Bindings in `wrangler.jsonc`
+
+| Binding | What it is for |
+| --- | --- |
+| `ASSETS` | Static files (CSS, JavaScript, fonts, images) |
+| `WORKER_SELF_REFERENCE` | Lets the revalidation queue call this same Worker. Must equal the Worker name |
+| `NEXT_INC_CACHE_R2_BUCKET` | R2 bucket holding cached pages and data |
+| `NEXT_CACHE_DO_QUEUE` | Durable Object that regenerates pages in the background once their hour is up |
+| `NEXT_TAG_CACHE_DO_SHARDED` | Durable Object that records admin edits so changed pages refresh everywhere right away |
+| `IMAGES` | Cloudflare image optimization |
+
+The two Durable Objects are created automatically on the first deploy by the `migrations` entry. Don't edit or remove that entry after deploying.
+
+### Deploy or preview from your PC (optional)
+
+```
+npm run preview
+npm run deploy
+```
+
+`preview` builds the site and runs it locally in Cloudflare's runtime; `deploy` builds and uploads it. Both read `NEXT_PUBLIC_*` values from `.env.local`.
+
+### Why Cache Components are off
+
+Next.js 16's Cache Components (`cacheComponents` and `"use cache"`) are not fully supported by OpenNext on Cloudflare yet: with them on, every page hung and returned error 500 in the Workers runtime. Public data is cached with `unstable_cache` instead (one hour, tagged), and admin saves expire those tags with `updateTag`, so edits still show up immediately.

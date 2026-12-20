@@ -26,7 +26,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05 }}>Building Better Gaming Experiences.</div>
-          <div style={{ fontSize: 30, color: "#a59fb3" }}>Minecraft servers, Roblox development and gaming graphics</div>
+          <div style={{ fontSize: 30, color: "#a59fb3" }}>Minecraft server creation and custom skins</div>
         </div>
       </div>
     ),

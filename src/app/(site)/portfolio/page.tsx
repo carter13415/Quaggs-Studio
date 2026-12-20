@@ -6,7 +6,7 @@ import { PROJECT_TYPE_LABELS } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Portfolio",
-  description: "Minecraft, Roblox and graphics projects by Quaggy Studios, each labelled as client work, a studio project or a concept.",
+  description: "Minecraft servers and skins by Quaggy Studios, each labelled as client work, a studio project or a concept.",
   alternates: { canonical: "/portfolio" },
 };
 

@@ -3,20 +3,18 @@ import type { CategorySlug, ProjectType, RequestStatus } from "./types";
 export const SITE_NAME = "Quaggy Studios";
 export const SITE_TAGLINE = "Building Better Gaming Experiences.";
 export const SITE_DESCRIPTION =
-  "Custom Minecraft development, Roblox scripting and gaming design services to bring your ideas to life.";
+  "Custom Minecraft server creation and skin customization to bring your ideas to life.";
 
-export const CATEGORY_SLUGS: CategorySlug[] = ["minecraft", "roblox", "graphics"];
+export const CATEGORY_SLUGS: CategorySlug[] = ["servers", "skins"];
 
 export const CATEGORY_LABELS: Record<CategorySlug, string> = {
-  minecraft: "Minecraft",
-  roblox: "Roblox",
-  graphics: "Graphics",
+  servers: "Servers",
+  skins: "Skins",
 };
 
 export const REQUEST_CATEGORY_OPTIONS: { value: CategorySlug | "not_sure"; label: string }[] = [
-  { value: "minecraft", label: "Minecraft server development" },
-  { value: "roblox", label: "Roblox Studio development" },
-  { value: "graphics", label: "Gaming graphics and branding" },
+  { value: "servers", label: "Minecraft server creation" },
+  { value: "skins", label: "Minecraft skin customization" },
   { value: "not_sure", label: "Not sure yet" },
 ];
 

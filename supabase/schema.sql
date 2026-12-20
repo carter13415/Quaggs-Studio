@@ -32,7 +32,7 @@ grant execute on function public.is_admin() to anon, authenticated;
 -- Services and prices
 -- ---------------------------------------------------------------------------
 create table if not exists public.service_categories (
-  slug text primary key check (slug in ('minecraft', 'roblox', 'graphics')),
+  slug text primary key check (slug in ('servers', 'skins')),
   title text not null check (char_length(title) between 1 and 80),
   summary text not null default '' check (char_length(summary) <= 300),
   description text not null default '' check (char_length(description) <= 2000),
@@ -65,7 +65,7 @@ create table if not exists public.portfolio_projects (
   id uuid primary key default gen_random_uuid(),
   title text not null check (char_length(title) between 1 and 120),
   description text not null default '' check (char_length(description) <= 2000),
-  category text not null check (category in ('minecraft', 'roblox', 'graphics')),
+  category text not null check (category in ('servers', 'skins')),
   technologies text[] not null default '{}',
   image_url text check (image_url is null or image_url ~ '^https://'),
   image_is_placeholder boolean not null default false,
@@ -113,7 +113,7 @@ create table if not exists public.project_requests (
   updated_at timestamptz not null default now(),
   customer_name text not null check (char_length(customer_name) between 1 and 100),
   email text not null check (char_length(email) <= 254 and email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'),
-  category text not null check (category in ('minecraft', 'roblox', 'graphics', 'not_sure')),
+  category text not null check (category in ('servers', 'skins', 'not_sure')),
   description text not null check (char_length(description) between 20 and 5000),
   budget_range text not null check (budget_range in ('under_25', '25_50', '50_100', '100_250', '250_plus', 'not_sure')),
   desired_date date,
@@ -237,38 +237,26 @@ create policy "admin delete" on public.contact_messages for delete to authentica
 -- No portfolio projects are seeded: add real work from the admin dashboard.
 -- ---------------------------------------------------------------------------
 insert into public.service_categories (slug, title, summary, description, features, delivery_estimate, sort_order) values
-  ('minecraft', 'Minecraft Server Development',
-   'Permissions, plugins, crates and full server setups for Java servers.',
-   'From a clean LuckPerms rank ladder to a fully configured network, we set up and tune servers so they are stable, organised and easy for you to run afterwards.',
-   array['LuckPerms configuration', 'Rank and permission setup', 'Plugin configuration', 'Kits and crates', 'Server setup', 'Server optimization', 'Custom server features'],
-   'Small configuration jobs usually take 1–3 days. Full server setups are estimated after review.', 1),
-  ('roblox', 'Roblox Studio Development',
-   'Luau scripting, GUIs, inventories, shops and game mechanics.',
-   'Clean, readable Luau for the systems your game needs: interfaces players understand, inventories and shops that hold up, and mechanics built to be extended.',
-   array['Custom GUIs', 'Inventory systems', 'Shop systems', 'Game mechanics', 'Lua scripting', 'Bug fixing', 'UI improvements'],
-   'GUIs and fixes usually take 1–4 days. Systems and larger projects are estimated after review.', 2),
-  ('graphics', 'Gaming Graphics & Branding',
-   'Logos, banners, thumbnails and branding for servers and channels.',
-   'Visual identity that fits your server or channel: a logo that reads at small sizes, banners for Discord and store pages, and thumbnails built to be clicked.',
-   array['Discord logos', 'Server banners', 'YouTube thumbnails', 'Gaming branding', 'Profile pictures'],
-   'Single graphics usually take 1–3 days. Branding bundles are estimated after review.', 3)
+  ('servers', 'Minecraft Server Creation',
+   'New servers built from scratch, plus ranks, plugins, crates and tuning for existing ones.',
+   'From a fresh server to a clean LuckPerms rank ladder and configured plugins, we set up and tune Minecraft servers so they are stable, organised and easy for you to run afterwards.',
+   array['Full server creation', 'LuckPerms configuration', 'Rank and permission setup', 'Plugin configuration', 'Kits and crates', 'Server optimization', 'Custom server features'],
+   'Small configuration jobs usually take 1–3 days. Full server builds are estimated after review.', 1),
+  ('skins', 'Minecraft Skin Customization',
+   'Custom skins designed from your idea, or edits to a skin you already have.',
+   'Skins for you, your team or your server: designed from a description or reference, or reworked from an existing skin. Delivered as standard skin files ready to upload.',
+   array['Custom skins from your description', 'Edits to an existing skin', 'Classic or slim arm models', 'Matching skins for teams and server staff', 'Skins for server NPCs'],
+   'Single skins usually take 1–3 days. Sets of skins are estimated after review.', 2)
 on conflict (slug) do nothing;
 
+-- Skin prices are not seeded: add them from the admin dashboard.
 insert into public.price_items (category_slug, name, price_cents, open_ended, sort_order)
 select v.category_slug, v.name, v.price_cents, v.open_ended, v.sort_order
 from (values
-  ('minecraft', 'Rank setup', 1500, false, 1),
-  ('minecraft', 'Plugin configuration', 2000, false, 2),
-  ('minecraft', 'Kits and crates', 2000, false, 3),
-  ('minecraft', 'Basic server setup', 5000, false, 4),
-  ('roblox', 'Basic GUI', 1500, false, 1),
-  ('roblox', 'Inventory or shop system', 3500, false, 2),
-  ('roblox', 'Custom mechanic', 3000, false, 3),
-  ('roblox', 'Larger projects', 7500, true, 4),
-  ('graphics', 'Logo', 1000, false, 1),
-  ('graphics', 'Banner', 1500, false, 2),
-  ('graphics', 'Thumbnail', 1000, false, 3),
-  ('graphics', 'Branding bundle', 3000, false, 4)
+  ('servers', 'Rank setup', 1500, false, 1),
+  ('servers', 'Plugin configuration', 2000, false, 2),
+  ('servers', 'Kits and crates', 2000, false, 3),
+  ('servers', 'Basic server setup', 5000, false, 4)
 ) as v (category_slug, name, price_cents, open_ended, sort_order)
 where not exists (select 1 from public.price_items);
 
@@ -280,13 +268,13 @@ from (values
   ('How do payments work?',
    'There is no payment on this website. Once a quote is agreed, payment details are arranged directly with you by email.', 2),
   ('How many revisions are included?',
-   'Graphics include two rounds of revisions. Development work includes fixes for anything that does not match the agreed scope. Changes to the scope itself are quoted separately.', 3),
+   'Skins include two rounds of revisions. Server work includes fixes for anything that does not match the agreed scope. Changes to the scope itself are quoted separately.', 3),
   ('How long will my project take?',
    'Each service lists a typical turnaround, but a delivery date is only confirmed after the project has been reviewed. If something changes during the work, you will hear about it straight away.', 4),
   ('What do you need from me to get started?',
-   'A clear description of what you want, any reference images or links, your server or game version, and the access needed for the job (for example a test server or a Studio collaborator invite).', 5),
+   'A clear description of what you want, any reference images or links, your Minecraft version and server software (for example Paper), and the access needed for the job, such as a test server or panel login for server work.', 5),
   ('Do I own the work when it is finished?',
-   'Yes. Once the project is paid in full, you can use the delivered files and scripts for your server, game or channel.', 6)
+   'Yes. Once the project is paid in full, the delivered skins, configs and files are yours to use on your server or account.', 6)
 ) as v (question, answer, sort_order)
 where not exists (select 1 from public.faqs);
 

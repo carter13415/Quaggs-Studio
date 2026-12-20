@@ -133,7 +133,7 @@ function RequestForm({ onReset }: { onReset: () => void }) {
       <Field
         id="description"
         label="Project description"
-        hint="What do you need, which game or server version, and anything that is already set up."
+        hint="What do you need, your Minecraft version and server software, and anything that is already set up."
         error={errorFor("description")}
       >
         {(aria) => (
@@ -159,7 +159,7 @@ function RequestForm({ onReset }: { onReset: () => void }) {
           id="reference_links"
           label="Reference links"
           optional
-          hint="One link per line: examples, screenshots, your server or game page."
+          hint="One link per line: examples, skin references, screenshots or your server page."
           error={errorFor("reference_links")}
         >
           {(aria) => (

@@ -1,5 +1,5 @@
 import "server-only";
-import { cacheLife, cacheTag } from "next/cache";
+import { unstable_cache } from "next/cache";
 import { createPublicClient } from "@/lib/supabase/public";
 import { DEFAULT_FAQS, DEFAULT_SERVICES, DEFAULT_SETTINGS } from "@/lib/defaults";
 import type { Faq, PortfolioProject, PriceItem, ServiceCategory, SiteSettings } from "@/lib/types";
@@ -12,10 +12,7 @@ export const TAGS = {
   settings: "settings",
 } as const;
 
-export async function getServices(): Promise<ServiceCategory[]> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(TAGS.services);
+async function loadServices(): Promise<ServiceCategory[]> {
 
   const supabase = createPublicClient();
   if (!supabase) return DEFAULT_SERVICES;
@@ -35,10 +32,7 @@ export async function getServices(): Promise<ServiceCategory[]> {
   }));
 }
 
-export async function getPortfolio(): Promise<PortfolioProject[]> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(TAGS.portfolio);
+async function loadPortfolio(): Promise<PortfolioProject[]> {
 
   const supabase = createPublicClient();
   if (!supabase) return [];
@@ -53,10 +47,7 @@ export async function getPortfolio(): Promise<PortfolioProject[]> {
   return (data ?? []) as PortfolioProject[];
 }
 
-export async function getFaqs(): Promise<Faq[]> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(TAGS.faqs);
+async function loadFaqs(): Promise<Faq[]> {
 
   const supabase = createPublicClient();
   if (!supabase) return DEFAULT_FAQS;
@@ -70,10 +61,7 @@ export async function getFaqs(): Promise<Faq[]> {
   return (data ?? []) as Faq[];
 }
 
-export async function getSettings(): Promise<SiteSettings> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(TAGS.settings);
+async function loadSettings(): Promise<SiteSettings> {
 
   const supabase = createPublicClient();
   if (!supabase) return DEFAULT_SETTINGS;
@@ -82,3 +70,10 @@ export async function getSettings(): Promise<SiteSettings> {
   if (error) throw new Error(`Could not load site settings: ${error.message}`);
   return { ...DEFAULT_SETTINGS, ...(data ?? {}) };
 }
+
+// Cached for an hour and refreshed immediately when the admin saves (see updateTag in admin/actions.ts).
+const HOUR = 60 * 60;
+export const getServices = unstable_cache(loadServices, ["getServices"], { tags: [TAGS.services], revalidate: HOUR });
+export const getPortfolio = unstable_cache(loadPortfolio, ["getPortfolio"], { tags: [TAGS.portfolio], revalidate: HOUR });
+export const getFaqs = unstable_cache(loadFaqs, ["getFaqs"], { tags: [TAGS.faqs], revalidate: HOUR });
+export const getSettings = unstable_cache(loadSettings, ["getSettings"], { tags: [TAGS.settings], revalidate: HOUR });

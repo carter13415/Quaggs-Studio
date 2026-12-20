@@ -20,24 +20,24 @@ function prices(slug: ServiceCategory["slug"], rows: [string, number, boolean?][
 
 export const DEFAULT_SERVICES: ServiceCategory[] = [
   {
-    slug: "minecraft",
-    title: "Minecraft Server Development",
-    summary: "Permissions, plugins, crates and full server setups for Java servers.",
+    slug: "servers",
+    title: "Minecraft Server Creation",
+    summary: "New servers built from scratch, plus ranks, plugins, crates and tuning for existing ones.",
     description:
-      "From a clean LuckPerms rank ladder to a fully configured network, we set up and tune servers so they are stable, organised and easy for you to run afterwards.",
+      "From a fresh server to a clean LuckPerms rank ladder and configured plugins, we set up and tune Minecraft servers so they are stable, organised and easy for you to run afterwards.",
     features: [
+      "Full server creation",
       "LuckPerms configuration",
       "Rank and permission setup",
       "Plugin configuration",
       "Kits and crates",
-      "Server setup",
       "Server optimization",
       "Custom server features",
     ],
     delivery_estimate:
-      "Small configuration jobs usually take 1–3 days. Full server setups are estimated after review.",
+      "Small configuration jobs usually take 1–3 days. Full server builds are estimated after review.",
     sort_order: 1,
-    prices: prices("minecraft", [
+    prices: prices("servers", [
       ["Rank setup", 1500],
       ["Plugin configuration", 2000],
       ["Kits and crates", 2000],
@@ -45,52 +45,23 @@ export const DEFAULT_SERVICES: ServiceCategory[] = [
     ]),
   },
   {
-    slug: "roblox",
-    title: "Roblox Studio Development",
-    summary: "Luau scripting, GUIs, inventories, shops and game mechanics.",
+    slug: "skins",
+    title: "Minecraft Skin Customization",
+    summary: "Custom skins designed from your idea, or edits to a skin you already have.",
     description:
-      "Clean, readable Luau for the systems your game needs: interfaces players understand, inventories and shops that hold up, and mechanics built to be extended.",
+      "Skins for you, your team or your server: designed from a description or reference, or reworked from an existing skin. Delivered as standard skin files ready to upload.",
     features: [
-      "Custom GUIs",
-      "Inventory systems",
-      "Shop systems",
-      "Game mechanics",
-      "Lua scripting",
-      "Bug fixing",
-      "UI improvements",
+      "Custom skins from your description",
+      "Edits to an existing skin",
+      "Classic or slim arm models",
+      "Matching skins for teams and server staff",
+      "Skins for server NPCs",
     ],
     delivery_estimate:
-      "GUIs and fixes usually take 1–4 days. Systems and larger projects are estimated after review.",
+      "Single skins usually take 1–3 days. Sets of skins are estimated after review.",
     sort_order: 2,
-    prices: prices("roblox", [
-      ["Basic GUI", 1500],
-      ["Inventory or shop system", 3500],
-      ["Custom mechanic", 3000],
-      ["Larger projects", 7500, true],
-    ]),
-  },
-  {
-    slug: "graphics",
-    title: "Gaming Graphics & Branding",
-    summary: "Logos, banners, thumbnails and branding for servers and channels.",
-    description:
-      "Visual identity that fits your server or channel: a logo that reads at small sizes, banners for Discord and store pages, and thumbnails built to be clicked.",
-    features: [
-      "Discord logos",
-      "Server banners",
-      "YouTube thumbnails",
-      "Gaming branding",
-      "Profile pictures",
-    ],
-    delivery_estimate:
-      "Single graphics usually take 1–3 days. Branding bundles are estimated after review.",
-    sort_order: 3,
-    prices: prices("graphics", [
-      ["Logo", 1000],
-      ["Banner", 1500],
-      ["Thumbnail", 1000],
-      ["Branding bundle", 3000],
-    ]),
+    // No starting prices yet: add them in the admin dashboard.
+    prices: [],
   },
 ];
 
@@ -108,13 +79,13 @@ export const DEFAULT_FAQS: Faq[] = [
   faq(2, "How do payments work?",
     "There is no payment on this website. Once a quote is agreed, payment details are arranged directly with you by email."),
   faq(3, "How many revisions are included?",
-    "Graphics include two rounds of revisions. Development work includes fixes for anything that does not match the agreed scope. Changes to the scope itself are quoted separately."),
+    "Skins include two rounds of revisions. Server work includes fixes for anything that does not match the agreed scope. Changes to the scope itself are quoted separately."),
   faq(4, "How long will my project take?",
     "Each service lists a typical turnaround, but a delivery date is only confirmed after the project has been reviewed. If something changes during the work, you will hear about it straight away."),
   faq(5, "What do you need from me to get started?",
-    "A clear description of what you want, any reference images or links, your server or game version, and the access needed for the job (for example a test server or a Studio collaborator invite)."),
+    "A clear description of what you want, any reference images or links, your Minecraft version and server software (for example Paper), and the access needed for the job, such as a test server or panel login for server work."),
   faq(6, "Do I own the work when it is finished?",
-    "Yes. Once the project is paid in full, you can use the delivered files and scripts for your server, game or channel."),
+    "Yes. Once the project is paid in full, the delivered skins, configs and files are yours to use on your server or account."),
 ];
 
 export const DEFAULT_SETTINGS: SiteSettings = {

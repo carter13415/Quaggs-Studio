@@ -9,7 +9,7 @@ import { getFaqs, getServices } from "@/lib/data/public";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Transparent starting prices for Minecraft server development, Roblox scripting and gaming graphics. Final pricing depends on project complexity.",
+    "Transparent starting prices for Minecraft server creation and skin customization. Final pricing depends on project complexity.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -23,7 +23,7 @@ export default async function PricingPage() {
       </PageIntro>
 
       <section className="py-16 sm:py-20">
-        <Container className="grid gap-6 lg:grid-cols-3">
+        <Container className="grid gap-6 md:grid-cols-2">
           {services.map((service) => (
             <div key={service.slug} className="flex flex-col rounded-block border border-line bg-panel/60 p-6 sm:p-8">
               <CategoryIcon slug={service.slug} className="size-6 text-accent-ink" />

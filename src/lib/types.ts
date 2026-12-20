@@ -1,4 +1,4 @@
-export type CategorySlug = "minecraft" | "roblox" | "graphics";
+export type CategorySlug = "servers" | "skins";
 
 export type RequestStatus =
   | "new"

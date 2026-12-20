@@ -1,13 +1,10 @@
 import Link from "next/link";
-import { cacheLife } from "next/cache";
 import { Container, LogoMark } from "@/components/ui";
 import { getSettings } from "@/lib/data/public";
 import { NAV_LINKS, SITE_NAME, SITE_TAGLINE } from "@/lib/constants";
 import { socialLinks } from "./social-links";
 
-async function CurrentYear() {
-  "use cache";
-  cacheLife("days");
+function CurrentYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
@@ -23,7 +20,7 @@ export async function SiteFooter() {
             <LogoMark />
             <span className="font-display text-lg font-bold tracking-wide">{SITE_NAME}</span>
           </Link>
-          <p className="mt-4 text-sm text-muted">{SITE_TAGLINE} Minecraft servers, Roblox systems and gaming graphics, quoted after review.</p>
+          <p className="mt-4 text-sm text-muted">{SITE_TAGLINE} Minecraft server creation and custom skins, quoted after review.</p>
         </div>
 
         <nav aria-label="Footer">
@@ -42,9 +39,8 @@ export async function SiteFooter() {
         <div>
           <h2 className="font-display text-sm font-semibold text-fg">Services</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
-            <li><Link href="/services#minecraft" className="text-muted hover:text-fg">Minecraft development</Link></li>
-            <li><Link href="/services#roblox" className="text-muted hover:text-fg">Roblox development</Link></li>
-            <li><Link href="/services#graphics" className="text-muted hover:text-fg">Graphics and branding</Link></li>
+            <li><Link href="/services#servers" className="text-muted hover:text-fg">Server creation</Link></li>
+            <li><Link href="/services#skins" className="text-muted hover:text-fg">Skin customization</Link></li>
             <li><Link href="/order" className="text-muted hover:text-fg">Request a project</Link></li>
           </ul>
         </div>
@@ -75,7 +71,7 @@ export async function SiteFooter() {
       <div className="border-t border-line">
         <Container className="flex flex-col gap-2 py-6 text-xs text-faint sm:flex-row sm:justify-between">
           <p>© <CurrentYear /> {SITE_NAME}. All rights reserved.</p>
-          <p>Not affiliated with Mojang, Microsoft or Roblox Corporation.</p>
+          <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
         </Container>
       </div>
     </footer>

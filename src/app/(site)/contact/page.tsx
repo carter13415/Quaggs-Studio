@@ -8,7 +8,7 @@ import { getSettings } from "@/lib/data/public";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Quaggy Studios about Minecraft, Roblox or graphics work.",
+  description: "Get in touch with Quaggy Studios about a Minecraft server or custom skin.",
   alternates: { canonical: "/contact" },
 };
 

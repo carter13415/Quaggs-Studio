@@ -5,7 +5,7 @@ const POLICIES = [
   },
   {
     title: "Revisions",
-    body: "Graphics include two rounds of revisions. Development work includes fixes for anything that does not match the agreed scope. New features or scope changes are quoted separately.",
+    body: "Skins include two rounds of revisions. Server work includes fixes for anything that does not match the agreed scope. New features or scope changes are quoted separately.",
   },
   {
     title: "Delivery estimates",
