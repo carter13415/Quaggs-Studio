@@ -160,6 +160,21 @@ end;
 $$;
 
 -- ---------------------------------------------------------------------------
+-- Table permissions for the API roles. Supabase usually grants these by
+-- default, but new projects can turn that off ("Grant API access to new tables
+-- automatically"), so they are granted explicitly. Row level security below
+-- still decides which rows each role can actually read or change.
+-- ---------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select on public.service_categories, public.price_items, public.portfolio_projects,
+  public.faqs, public.site_settings to anon, authenticated;
+grant insert on public.project_requests, public.contact_messages to anon, authenticated;
+grant select, insert, update, delete on public.service_categories, public.price_items,
+  public.portfolio_projects, public.faqs, public.site_settings, public.project_requests,
+  public.contact_messages to authenticated;
+grant select on public.admins to authenticated;
+
+-- ---------------------------------------------------------------------------
 -- Row level security
 -- ---------------------------------------------------------------------------
 alter table public.admins enable row level security;
