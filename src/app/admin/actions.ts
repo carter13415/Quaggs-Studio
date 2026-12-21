@@ -28,6 +28,23 @@ function dbError(context: string, message: string): FormState {
 
 // ---- Authentication --------------------------------------------------------
 
+/** Turns a Supabase sign-in error code into a message that says what to fix. */
+function signInErrorMessage(code: string | undefined): string {
+  switch (code) {
+    case "email_not_confirmed":
+      return "This email has not been confirmed. In Supabase, confirm the user under Authentication > Users, then sign in again.";
+    case "over_request_rate_limit":
+      return "Too many sign-in attempts. Wait a few minutes and try again.";
+    case "user_banned":
+      return "This account is blocked in Supabase.";
+    case "invalid_credentials":
+      return "Email or password is incorrect.";
+    default:
+      console.error("Sign-in failed with code:", code);
+      return "Sign-in failed. Check your email and password and try again.";
+  }
+}
+
 export async function signIn(_prev: FormState, formData: FormData): Promise<FormState> {
   const { email, password } = formToObject(formData, ["email", "password"]);
   if (!email.trim() || !password) {
@@ -39,7 +56,7 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
   }
 
   const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-  if (error) return { status: "error", message: "Email or password is incorrect." };
+  if (error) return { status: "error", message: signInErrorMessage(error.code) };
 
   const { data: isAdmin } = await supabase.rpc("is_admin");
   if (isAdmin !== true) {
